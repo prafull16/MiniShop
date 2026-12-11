@@ -1,24 +1,21 @@
-import React from 'react'
+import { Link } from 'react-router-dom'
+import { useCart } from '../Context/CartContext'
+import './Navbar.css'
 
 const Navbar = () => {
+
+  const { cart } = useCart()
+
   return (
-<>
-    <nav>
+    <nav className="navbar">
+      <h2>MiniShop</h2>
 
-        <h2>Mini Shop</h2>
-
-        <div>
-
-        <a href="/">Home</a>
-        <a href="/products">Product</a>
-        <a href="/cart">Cart</a>
-
-        </div>
-
-        
-        
+      <div className="navbar-links">
+        <Link to="/">Home</Link>
+        <Link to="/products">Products</Link>
+        <Link to="/cart">Cart ({cart.length})</Link>
+      </div>
     </nav>
-</>
   )
 }
 
